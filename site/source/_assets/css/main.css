@@ -36,6 +36,7 @@ a{color:var(--ink);text-decoration:none}
 .bentogrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .b12{grid-column:span 12}.b8{grid-column:span 8}.b7{grid-column:span 7}.b6{grid-column:span 6}.b5{grid-column:span 5}.b4{grid-column:span 4}
 @media (max-width:900px){.b8,.b7,.b6,.b5,.b4{grid-column:span 12}}
+@media (min-width:601px) and (max-width:900px){.proj,.tk{grid-column:span 6}}
 .section{max-width:1180px;margin:0 auto;padding:32px 24px 112px;display:flex;flex-direction:column;gap:44px}
 .section-exp{gap:56px}
 .section-head{display:flex;flex-direction:column;gap:14px}
@@ -60,7 +61,7 @@ a{color:var(--ink);text-decoration:none}
 .btn-outline{border:1px solid var(--on-ink-line);color:var(--bg);gap:8px}
 
 /* ---------- Hero ---------- */
-.hero{max-width:1180px;margin:0 auto;padding:104px 24px 96px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero{max-width:1180px;margin:0 auto;padding:104px 24px 96px;display:flex;flex-wrap:wrap-reverse;align-items:center;gap:56px}
 .hero-text{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:26px}
 .hero h1{margin:0;font-size:clamp(48px,6.6vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
 .accent-dot{color:var(--accent)}
@@ -117,7 +118,7 @@ a{color:var(--ink);text-decoration:none}
 .mock-bar span{width:8px;height:8px;border-radius:50%;background:#F08A7E}
 .mock-bar span:nth-child(2){background:#F2C55C}
 .mock-bar span:nth-child(3){background:#7CC48A}
-.mock-screen{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--soft);min-height:0}
+.mock-screen{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--soft);min-height:0;text-align:center}
 .mock-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .mock-title{font-size:24px;font-weight:600;color:var(--faint)}
 .mock-label{font-size:11px;color:var(--faint)}
@@ -189,3 +190,46 @@ a{color:var(--ink);text-decoration:none}
 .footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .brand-sm{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
 .footer-note{font-size:14px;color:var(--muted)}
+
+/* ---------- Responsive (tablet & phone). Desktop above 900px matches the design exactly. ---------- */
+@media (max-width:900px){
+  /* One-row sticky header: section links hidden (one-page scroll). */
+  .navlinks{display:none}
+  .nav{flex-wrap:nowrap}
+  .brand,.lang-toggle,.hire{white-space:nowrap}
+  .mock-screen{padding:0 10px}
+  /* Mockup text scales with the mockup's own width (narrow when the phone mockup sits beside it). */
+  .mock-browser{container-type:inline-size}
+  .mock-title{font-size:clamp(14px,13cqi,24px)}
+  .mock-label{font-size:clamp(9px,8cqi,11px)}
+  .about-quote{min-height:0;gap:24px}
+}
+@media (max-width:760px){
+  .topbar{top:10px;padding:10px 12px 0}
+  .nav{padding-inline:14px 6px;padding-block:6px}
+  .brand{gap:8px;font-size:15px}
+  .hire{padding:0 14px;font-size:14px}
+
+  .hero{padding:40px 20px 72px;gap:36px}
+  .pf{width:min(280px,72%)}
+
+  .section{padding:24px 20px 72px;gap:28px}
+  .section-exp{gap:36px}
+  .contact{padding:24px 20px 72px}
+  .footer{padding:0 20px 32px}
+
+  .mock{height:200px;padding:18px 16px 0}
+  .mock-browser{height:150px}
+  .mock-phone{flex-basis:80px;height:160px}
+  .proj h3{font-size:24px}
+
+  .about-bio{padding:24px}
+  .about-bio h3{font-size:24px}
+  .about-quote{padding:24px}
+  .about-quote p{font-size:22px}
+  .tk{padding:22px}
+  .exp-card{padding:20px 22px}
+}
+@media (max-width:380px){
+  .brand-text{display:none}
+}
