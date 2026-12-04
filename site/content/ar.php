@@ -16,6 +16,8 @@ return [
     ],
     'toggle' => 'EN',
     'toggleAria' => 'Switch to English',
+    'menuOpen' => 'فتح القائمة',
+    'menuClose' => 'إغلاق القائمة',
     'hire' => 'اطلب خدمة',
 
     'hi' => 'أهلاً، أنا',

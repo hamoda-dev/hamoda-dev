@@ -30,7 +30,7 @@ a{color:var(--ink);text-decoration:none}
 .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .floaty{animation:floaty 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.floaty{animation:none}.card,.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.floaty{animation:none}.card,.btn,.navlinks,.menu-icon span{transition:none!important}}
 
 /* ---------- Layout ---------- */
 .bentogrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
@@ -40,6 +40,8 @@ a{color:var(--ink);text-decoration:none}
 .section{max-width:1180px;margin:0 auto;padding:32px 24px 112px;display:flex;flex-direction:column;gap:44px}
 .section-exp{gap:56px}
 .section-head{display:flex;flex-direction:column;gap:14px}
+/* Anchor jumps (nav links) stop below the sticky header instead of under it. */
+section[id]{scroll-margin-top:76px}
 .h2{margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
 
 /* ---------- Header ---------- */
@@ -51,6 +53,13 @@ a{color:var(--ink);text-decoration:none}
 .navlink{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;font-size:15px;color:var(--text);transition:background .2s}
 .navlink:hover{background:var(--line)}
 .nav-actions{display:flex;align-items:center;gap:6px}
+.menu-toggle{display:none}
+.menu-icon{position:relative;display:block;width:18px;height:12px}
+.menu-icon span{position:absolute;inset-inline-start:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.menu-icon span:nth-child(1){top:0}.menu-icon span:nth-child(2){top:5px}.menu-icon span:nth-child(3){top:10px}
+[aria-expanded=true] .menu-icon span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+[aria-expanded=true] .menu-icon span:nth-child(2){opacity:0}
+[aria-expanded=true] .menu-icon span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .lang-toggle{min-height:44px;min-width:56px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:500}
 .hire{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:15px;font-weight:600}
 
@@ -197,6 +206,14 @@ a{color:var(--ink);text-decoration:none}
   .navlinks{display:none}
   .nav{flex-wrap:nowrap}
   .brand,.lang-toggle,.hire{white-space:nowrap}
+
+  /* Menu button + sliding panel for the section links (needs JS; without it the links stay hidden). */
+  .nav{position:relative}
+  .js .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+  .menu-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .js .navlinks{display:flex;position:absolute;top:calc(100% + 10px);inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px rgba(60,45,20,.14);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+  .js .nav[data-menu-open] .navlinks{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  .js .navlinks .navlink{min-height:48px;padding:0 16px;border-radius:14px;font-size:16px;color:var(--ink)}
   .mock-screen{padding:0 10px}
   /* Mockup text scales with the mockup's own width (narrow when the phone mockup sits beside it). */
   .mock-browser{container-type:inline-size}
@@ -206,6 +223,7 @@ a{color:var(--ink);text-decoration:none}
 }
 @media (max-width:760px){
   .topbar{top:10px;padding:10px 12px 0}
+  section[id]{scroll-margin-top:72px}
   .nav{padding-inline:14px 6px;padding-block:6px}
   .brand{gap:8px;font-size:15px}
   .hire{padding:0 14px;font-size:14px}
@@ -230,6 +248,11 @@ a{color:var(--ink);text-decoration:none}
   .tk{padding:22px}
   .exp-card{padding:20px 22px}
 }
-@media (max-width:380px){
+@media (max-width:480px){
   .brand-text{display:none}
+}
+@media (max-width:360px){
+  .nav-actions{gap:4px}
+  .hire{padding:0 12px}
+  .hire svg{display:none}
 }

@@ -1,7 +1,13 @@
 {
   "source/_assets/css/main.css": {
-    "file": "assets/main-C_MpZVNo.css",
+    "file": "assets/main-Crg8HHfl.css",
     "src": "source/_assets/css/main.css",
+    "isEntry": true
+  },
+  "source/_assets/js/menu.js": {
+    "file": "assets/menu-B6DduC_D.js",
+    "name": "menu",
+    "src": "source/_assets/js/menu.js",
     "isEntry": true
   }
 }

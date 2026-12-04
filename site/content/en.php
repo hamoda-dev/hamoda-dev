@@ -16,6 +16,8 @@ return [
     ],
     'toggle' => 'عربي',
     'toggleAria' => 'التبديل إلى العربية',
+    'menuOpen' => 'Open menu',
+    'menuClose' => 'Close menu',
     'hire' => 'Hire me',
 
     'hi' => "Hi, I'm",
