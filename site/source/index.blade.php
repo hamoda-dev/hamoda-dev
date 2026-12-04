@@ -1,6 +1,6 @@
 ---
 lang: en
-palette: sand
-hero: centered
+palette: saudi-green
+hero: minimal
 ---
 @extends('_layouts.main')

@@ -26,9 +26,7 @@
                     <div class="proj-head">
                         <div class="proj-titles">
                             <h3 class="disp">{{ $w->name }}</h3>
-                            @if ($w->alt)
-                                <span class="proj-alt">{{ $w->alt }}</span>
-                            @endif
+                            <span class="proj-alt">{{ $w->alt }}</span>
                         </div>
                         <a class="go" href="{{ $w->url ?: '#work' }}" aria-label="{{ $t->visit }}: {{ $w->name }}" @if ($w->url) target="_blank" rel="noopener" @endif>@include('_partials.arrow')</a>
                     </div>
