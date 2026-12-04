@@ -22,7 +22,7 @@ a{color:var(--ink);text-decoration:none}
 /* ---------- Motion ---------- */
 .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(60,45,20,.12)}
-.btn{transition:transform .2s,box-shadow .2s}
+.btn{transition:transform .2s,box-shadow .2s,scale .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.navlink:focus-visible,.card:focus-visible,.go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -199,6 +199,69 @@ section[id]{scroll-margin-top:76px}
 .footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .brand-sm{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
 .footer-note{font-size:14px;color:var(--muted)}
+
+/* ---------- Motion layer ----------
+   Everything here animates *to* the design's resting state, so the page at rest still matches the design.
+   JS (motion.js) adds the classes; "reduce motion" or no JS leaves the page static and fully visible. */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1)}
+
+/* Page load: header drops in; hero underlines draw in after the headline rises. */
+@keyframes dropIn{from{opacity:0;translate:0 -18px}}
+.nav{animation:dropIn .8s var(--ease-out) both}
+@keyframes waveIn{from{text-decoration-color:transparent;text-underline-offset:18px}}
+.hero h1 .wave{animation:waveIn 1s var(--ease-out) .55s both}
+.hero-lead .wave{animation:waveIn 1s var(--ease-out) .8s both}
+.hero-lead .wave + .wave{animation-delay:1s}
+
+/* Hero photo: layers follow the pointer at different depths (--mx/--my set by JS, 0 at rest). */
+.pf-line{translate:calc(var(--mx,0) * -14px) calc(var(--my,0) * -10px)}
+.pf-back{translate:calc(var(--mx,0) * -8px) calc(var(--my,0) * -6px)}
+.pf-front{translate:calc(var(--mx,0) * 6px) calc(var(--my,0) * 4px)}
+.pf-wave{translate:calc(var(--mx,0) * 18px) calc(var(--my,0) * 12px)}
+.pf-spark{translate:calc(var(--mx,0) * 24px) calc(var(--my,0) * 18px)}
+.pf .pf-spark-sm{translate:calc(var(--mx,0) * 12px) calc(var(--my,0) * 10px)}
+
+/* Scroll reveal: .reveal hides, .is-in plays the entrance (staggered by --d), then JS removes both. */
+.reveal{opacity:0;translate:0 28px}
+.reveal.is-in{opacity:1;translate:none;transition:opacity .7s var(--ease-out) var(--d,0s),translate .9s var(--ease-out) var(--d,0s)}
+
+/* Projects: when a card arrives its mockup "loads": progress bar, then content, then the phone slides up. */
+.mock-bar{position:relative}
+.mock-bar::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--accent);opacity:0;transform:scaleX(0);transform-origin:left}
+[dir=rtl] .mock-bar::after{transform-origin:right}
+@keyframes mockLoad{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes mockIn{from{opacity:0;translate:0 10px}}
+@keyframes phoneUp{from{translate:0 48px}}
+.mock-live .mock-bar::after{animation:mockLoad 1.1s var(--ease-out) calc(var(--d,0s) + .25s) both}
+.mock-live .mock-screen > *{animation:mockIn .6s var(--ease-out) calc(var(--d,0s) + 1s) both}
+.mock-live .mock-screen > * + *{animation-delay:calc(var(--d,0s) + 1.1s)}
+.mock-live .mock-phone{animation:phoneUp .9s var(--ease-out) calc(var(--d,0s) + .35s) both}
+
+/* Experience: the line draws down as you scroll (--tl set by JS, 1 = full); the current role pulses. */
+.tl::before{transform:scaleY(var(--tl,1));transform-origin:top}
+@keyframes ping{0%{transform:scale(1);opacity:.45}80%,100%{transform:scale(2.8);opacity:0}}
+.dot-now::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:0;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+
+/* Toolkit: chips pop in one by one when their card arrives (--i set by JS). */
+@keyframes chipIn{from{opacity:0;scale:.85}}
+.chips-live li{animation:chipIn .45s var(--ease-out) calc(var(--d,0s) + .2s + var(--i,0) * 45ms) both}
+
+/* Contact: the glow drifts slowly. */
+@keyframes glowDrift{to{translate:-48px 36px;scale:1.15}}
+.ct-glow{animation:glowDrift 12s ease-in-out infinite alternate}
+
+/* Arrows nudge toward where they lead; buttons press in. */
+.btn .flipx,.go svg{transition:translate .25s var(--ease-out)}
+.btn:hover .flipx,.card:hover .go svg{translate:2px -2px}
+[dir=rtl] .btn:hover .flipx,[dir=rtl] .card:hover .go svg{translate:-2px -2px}
+.btn:active,.go:active{scale:.97}
+
+@media (prefers-reduced-motion:reduce){
+  .nav,.hero .wave,.dot-now::after,.mock-live .mock-bar::after,.mock-live .mock-screen > *,.mock-live .mock-phone,.chips-live li,.ct-glow{animation:none!important}
+  .reveal{opacity:1!important;translate:none!important}
+  .tl::before{transform:none!important}
+  .btn .flipx,.go svg{transition:none}
+}
 
 /* ---------- Responsive (tablet & phone). Desktop above 900px matches the design exactly. ---------- */
 @media (max-width:900px){

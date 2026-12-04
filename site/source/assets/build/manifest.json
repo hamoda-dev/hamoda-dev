@@ -1,13 +1,13 @@
 {
   "source/_assets/css/main.css": {
-    "file": "assets/main-DK1Z7mjF.css",
+    "file": "assets/main-CgXQtD65.css",
     "src": "source/_assets/css/main.css",
     "isEntry": true
   },
-  "source/_assets/js/menu.js": {
-    "file": "assets/menu-B6DduC_D.js",
-    "name": "menu",
-    "src": "source/_assets/js/menu.js",
+  "source/_assets/js/main.js": {
+    "file": "assets/main-_IBZu16J.js",
+    "name": "main",
+    "src": "source/_assets/js/main.js",
     "isEntry": true
   }
 }
