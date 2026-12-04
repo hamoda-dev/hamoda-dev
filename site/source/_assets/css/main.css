@@ -248,6 +248,18 @@ section[id]{scroll-margin-top:76px}
   .tk{padding:22px}
   .exp-card{padding:20px 22px}
 }
+@media (max-width:600px){
+  /* Contact: "Email me" on its own line, WhatsApp + LinkedIn side by side underneath. */
+  .ct-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:400px}
+  .ct-actions .btn-lg{justify-content:center;padding:0 14px;white-space:nowrap}
+  .ct-actions .btn-lg:first-child{grid-column:1/-1}
+  .ct-actions svg{flex-shrink:0}
+
+  /* Hero: the two buttons share one line as equal halves. */
+  .hero-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:400px}
+  .hero-ctas .btn-lg{justify-content:center;padding:0 12px;white-space:nowrap}
+  .hero-ctas svg{flex-shrink:0}
+}
 @media (max-width:480px){
   .brand-text{display:none}
 }
@@ -255,4 +267,8 @@ section[id]{scroll-margin-top:76px}
   .nav-actions{gap:4px}
   .hire{padding:0 12px}
   .hire svg{display:none}
+  .ct-actions .btn-lg:last-child svg{display:none}
+}
+@media (max-width:340px){
+  .hero-ctas .btn-lg{padding:0 10px;font-size:15px}
 }
