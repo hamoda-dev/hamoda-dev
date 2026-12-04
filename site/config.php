@@ -7,8 +7,8 @@ return [
 
     // Contact links. Empty values fall back to the #contact section.
     'contact' => [
-        'email' => '',          // e.g. you@example.com
-        'whatsapp' => '',       // international number, digits only, e.g. 9665XXXXXXXX
+        'email' => 'contact@hamoda.dev',
+        'whatsapp' => '+249126944363', // international format; spaces, dashes and + are stripped
         'linkedin' => 'https://www.linkedin.com/in/hamoda-dev',
         'cv' => '',             // URL or path to your CV PDF
     ],

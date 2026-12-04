@@ -5,8 +5,8 @@
         <p>{{ $t->contactSub }}</p>
         <div class="ct-actions">
             <a class="btn btn-lg btn-accent" href="{{ $mail }}">@include('_partials.mail-icon') {{ $t->c1 }}</a>
-            <a class="btn btn-lg btn-outline" href="{{ $whatsapp }}" @if ($contact->whatsapp) target="_blank" rel="noopener" @endif>{{ $t->c2 }}</a>
-            <a class="btn btn-lg btn-outline" href="{{ $linkedin }}" target="_blank" rel="noopener">{{ $t->c3 }} @include('_partials.arrow')</a>
+            <a class="btn btn-lg btn-outline" href="{{ $whatsapp }}" @if ($whatsappNumber) target="_blank" rel="noopener" @endif>{{ $t->c2 }}</a>
+            <a class="btn btn-lg btn-outline" href="{{ $linkedin }}" @if ($contact->linkedin) target="_blank" rel="noopener" @endif>{{ $t->c3 }} @include('_partials.arrow')</a>
         </div>
     </div>
 </section>

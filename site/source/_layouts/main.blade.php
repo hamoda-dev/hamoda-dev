@@ -5,7 +5,8 @@
 
     $contact = $page->contact;
     $mail = $contact->email ? 'mailto:' . $contact->email : '#contact';
-    $whatsapp = $contact->whatsapp ? 'https://wa.me/' . $contact->whatsapp : '#contact';
+    $whatsappNumber = preg_replace('/\D+/', '', (string) $contact->whatsapp);
+    $whatsapp = $whatsappNumber ? 'https://wa.me/' . $whatsappNumber : '#contact';
     $linkedin = $contact->linkedin ?: '#contact';
     $cv = $contact->cv ?: '#contact';
 @endphp
@@ -31,7 +32,7 @@
     <script>document.documentElement.classList.add('js')</script>
     @viteRefresh()
     <link rel="stylesheet" href="{{ vite('source/_assets/css/main.css') }}">
-    <script type="module" src="{{ vite('source/_assets/js/menu.js') }}"></script>
+    <script type="module" src="{{ vite('source/_assets/js/main.js') }}"></script>
 </head>
 <body class="site grid hero-{{ $page->hero }}">
     @include('_partials.header')
