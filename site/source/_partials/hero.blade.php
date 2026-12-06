@@ -4,7 +4,7 @@
         <p class="hero-lead rise d2">{!! $t->lead !!}</p>
         <div class="hero-ctas rise d3">
             <a class="btn btn-lg btn-accent" href="{{ $mail }}">@include('_partials.mail-icon') {{ $t->cta1 }}</a>
-            <a class="btn btn-lg btn-ghost" href="{{ $cv }}">{{ $t->cta2 }}</a>
+            <a class="btn btn-lg btn-ghost" href="{{ $cv }}" @if ($contact->cv) download="Mohammed-Hamoda-CV.pdf" @endif>{{ $t->cta2 }}</a>
         </div>
     </div>
     <div class="hero-photo rise d2">

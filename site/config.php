@@ -10,7 +10,7 @@ return [
         'email' => 'contact@hamoda.dev',
         'whatsapp' => '+249126944363', // international format; spaces, dashes and + are stripped
         'linkedin' => 'https://www.linkedin.com/in/hamoda-dev',
-        'cv' => '',             // URL or path to your CV PDF
+        'cv' => '/assets/cv/mohammed-hamoda-cv.pdf', // URL or path to your CV PDF
     ],
 
     // Page copy, one file per language.
