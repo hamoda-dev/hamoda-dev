@@ -3,7 +3,7 @@
 return [
     'meta' => [
         'title' => 'Hamoda | Senior Backend Developer',
-        'description' => 'Senior backend developer building software since 2018. I design and build scalable web applications and fast, well-tested APIs for product teams in Saudi Arabia.',
+        'description' => 'Senior backend developer building software since 2018. I design and build scalable web applications and fast, well-tested APIs.',
     ],
 
     'nav' => [
@@ -23,7 +23,7 @@ return [
     'hi' => "Hi, I'm",
     'name' => 'Hamoda',
     // <span class="wave"> marks the underlined highlights.
-    'lead' => 'Senior backend developer. I design and build <span class="wave">scalable web applications</span> and <span class="wave">fast, well-tested APIs</span>, from the database schema to the deployment pipeline, for product teams in Saudi Arabia.',
+    'lead' => 'Senior backend developer. I design and build <span class="wave">scalable web applications</span> and <span class="wave">fast, well-tested APIs</span>, from the database schema to the deployment pipeline.',
     'cta1' => 'Email me',
     'cta2' => 'Download CV',
     'photoAlt' => 'Mohammed Hamoda',
