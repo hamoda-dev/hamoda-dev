@@ -55,7 +55,7 @@ return [
             'desc' => 'Real estate brokers verify their accounts through Nafath, open a virtual office and list their properties. Clients post what they need and receive offers from brokers.',
             'tags' => ['Real estate', 'Mobile app']],
         ['num' => '_08.', 'name' => 'Flay Mart', 'alt' => 'فلاي مارت', 'size' => 'b6', 'phone' => false, 'url' => 'https://apps.apple.com/sa/app/id1670689288', 'image' => '/assets/images/projects/flymart.webp',
-            'desc' => 'Book spas, salons, clinics and car rentals, or send the service as a gift. Rated 4.9 on the App Store, where it reached #2 among free apps in its category.',
+            'desc' => 'Book spas, salons, clinics and car rentals, or send the service as a gift. Rated 4.9 on the App Store.',
             'tags' => ['Bookings', 'Mobile app']],
         ['num' => '_09.', 'name' => 'Sunaa', 'alt' => 'صناع', 'size' => 'b6', 'phone' => false, 'url' => 'https://sunaa.sa/', 'image' => '/assets/images/projects/sunaa.webp',
             'desc' => 'Customers find a home maintenance technician nearby, see their past work and contact them directly. Technicians and admins each get their own dashboard.',
