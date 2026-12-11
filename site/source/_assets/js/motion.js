@@ -22,6 +22,7 @@ function revealOnScroll() {
     const targets = [
         ...document.querySelectorAll('.section-head, .ctpanel'),
         ...document.querySelectorAll('.bentogrid > *, .tl > li'),
+        ...document.querySelectorAll('.work-row, .shot'),
     ];
 
     // What arrives also starts its own inner animation.

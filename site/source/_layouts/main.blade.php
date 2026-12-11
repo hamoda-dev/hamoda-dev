@@ -1,7 +1,28 @@
 @php
     $t = $page->i18n[$page->lang];
     $rtl = $page->lang === 'ar';
-    $other = $rtl ? '/' : '/ar/';
+
+    // Which page this is: home (default), projects (the list) or project (one project's details).
+    $view = $page->view ?: 'home';
+    $path = ['home' => '', 'projects' => 'work/', 'project' => 'work/' . $page->slug . '/'][$view];
+    $enUrl = $page->baseUrl . '/' . $path;
+    $arUrl = $page->baseUrl . '/ar/' . $path;
+    $home = $page->baseUrl . ($rtl ? '/ar/' : '/');
+
+    $title = $t->meta->title;
+    $description = $t->meta->description;
+    $ogImage = '/assets/images/hamoda.webp';
+    if ($view === 'projects') {
+        $title = $t->projects . ' | ' . $t->name;
+        $description = $t->projectsDescription;
+    }
+    if ($view === 'project') {
+        $work = $t->work->firstWhere('slug', $page->slug);
+        $project = $page->projects[$page->slug];
+        $title = $work->name . ' | ' . $t->name;
+        $description = $work->desc;
+        $ogImage = $project->images->first();
+    }
 
     $contact = $page->contact;
     $mail = $contact->email ? 'mailto:' . $contact->email : '#contact';
@@ -15,16 +36,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $t->meta->title }}</title>
-    <meta name="description" content="{{ $t->meta->description }}">
-    <link rel="canonical" href="{{ $page->baseUrl }}{{ $rtl ? '/ar/' : '/' }}">
-    <link rel="alternate" hreflang="en" href="{{ $page->baseUrl }}/">
-    <link rel="alternate" hreflang="ar" href="{{ $page->baseUrl }}/ar/">
-    <link rel="alternate" hreflang="x-default" href="{{ $page->baseUrl }}/">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ $rtl ? $arUrl : $enUrl }}">
+    <link rel="alternate" hreflang="en" href="{{ $enUrl }}">
+    <link rel="alternate" hreflang="ar" href="{{ $arUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $t->meta->title }}">
-    <meta property="og:description" content="{{ $t->meta->description }}">
-    <meta property="og:image" content="{{ $page->baseUrl }}/assets/images/hamoda.webp">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:image" content="{{ $page->baseUrl }}{{ $ogImage }}">
     <meta property="og:locale" content="{{ $rtl ? 'ar_SA' : 'en_US' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,15 +55,11 @@
     <link rel="stylesheet" href="{{ vite('source/_assets/css/main.css') }}">
     <script type="module" src="{{ vite('source/_assets/js/main.js') }}"></script>
 </head>
-<body class="site grid hero-{{ $page->hero }}">
+<body class="site grid{{ $page->hero ? ' hero-' . $page->hero : '' }}">
     @include('_partials.header')
 
     <main id="top">
-        @include('_partials.hero')
-        @include('_partials.work')
-        @include('_partials.about')
-        @include('_partials.experience')
-        @include('_partials.toolkit')
+        @include('_partials.pages.' . $view)
         @include('_partials.contact')
     </main>
 

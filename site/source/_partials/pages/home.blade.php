@@ -1,0 +1,5 @@
+@include('_partials.hero')
+@include('_partials.work')
+@include('_partials.about')
+@include('_partials.experience')
+@include('_partials.toolkit')

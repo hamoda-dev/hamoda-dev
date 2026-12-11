@@ -56,7 +56,14 @@ jobs:
         run: npm run build
 
       - name: Check build output
-        run: test -f build_production/index.html && test -f build_production/ar/index.html
+        run: |
+          test -f build_production/index.html && test -f build_production/ar/index.html
+          test -f build_production/work/index.html && test -f build_production/ar/work/index.html
+          # One details page per project, in both languages.
+          for project in content/projects/*.php; do
+            slug=$(basename "$project" .php)
+            test -f "build_production/work/$slug/index.html" && test -f "build_production/ar/work/$slug/index.html"
+          done
 
       - name: Set up Pages
         uses: actions/configure-pages@v6
