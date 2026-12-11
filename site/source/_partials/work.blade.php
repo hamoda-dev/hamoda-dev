@@ -9,9 +9,9 @@
                     <span class="mono mock-num">{{ $w->num }}</span>
                     <div class="mock-browser">
                         <div class="mock-bar"><span></span><span></span><span></span></div>
-                        <div class="mock-screen">
+                        <div class="mock-screen{{ $w->image ? ' has-img' : '' }}">
                             @if ($w->image)
-                                <img src="{{ $page->baseUrl }}{{ $w->image }}" alt="">
+                                <img src="{{ $page->baseUrl }}{{ $w->image }}" alt="" loading="lazy">
                             @else
                                 <span class="disp mock-title">{{ $w->name }}</span>
                                 <span class="mono mock-label">[{{ $t->shot }}]</span>
@@ -19,7 +19,13 @@
                         </div>
                     </div>
                     @if ($w->phone)
-                        <div class="mock-phone"><div class="mock-phone-screen"><span></span></div></div>
+                        <div class="mock-phone">
+                            @if (is_string($w->phone))
+                                <div class="mock-phone-screen has-img"><img src="{{ $page->baseUrl }}{{ $w->phone }}" alt="" loading="lazy"></div>
+                            @else
+                                <div class="mock-phone-screen"><span></span></div>
+                            @endif
+                        </div>
                     @endif
                 </div>
                 <div class="proj-body">
@@ -28,7 +34,9 @@
                             <h3 class="disp">{{ $w->name }}</h3>
                             <span class="proj-alt">{{ $w->alt }}</span>
                         </div>
-                        <a class="go" href="{{ $w->url ?: '#work' }}" aria-label="{{ $t->visit }}: {{ $w->name }}" @if ($w->url) target="_blank" rel="noopener" @endif>@include('_partials.arrow')</a>
+                        @if ($w->url)
+                            <a class="go" href="{{ $w->url }}" aria-label="{{ $t->visit }}: {{ $w->name }}" target="_blank" rel="noopener">@include('_partials.arrow')</a>
+                        @endif
                     </div>
                     <p class="proj-desc">{{ $w->desc }}</p>
                     <div class="tags">

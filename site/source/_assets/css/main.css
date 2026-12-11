@@ -36,7 +36,7 @@ a{color:var(--ink);text-decoration:none}
 .bentogrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .b12{grid-column:span 12}.b8{grid-column:span 8}.b7{grid-column:span 7}.b6{grid-column:span 6}.b5{grid-column:span 5}.b4{grid-column:span 4}
 @media (max-width:900px){.b8,.b7,.b6,.b5,.b4{grid-column:span 12}}
-@media (min-width:601px) and (max-width:900px){.proj,.tk{grid-column:span 6}}
+@media (min-width:601px) and (max-width:900px){.proj,.tk{grid-column:span 6}.proj:last-child:nth-child(odd){grid-column:span 12}}
 .section{max-width:1180px;margin:0 auto;padding:32px 24px 112px;display:flex;flex-direction:column;gap:44px}
 .section-exp{gap:56px}
 .section-head{display:flex;flex-direction:column;gap:14px}
@@ -128,12 +128,15 @@ section[id]{scroll-margin-top:76px}
 .mock-bar span:nth-child(2){background:#F2C55C}
 .mock-bar span:nth-child(3){background:#7CC48A}
 .mock-screen{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--soft);min-height:0;text-align:center}
-.mock-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* Screenshots are mostly right-to-left pages: when a narrow mockup crops the sides, keep the headline side. */
+.mock-screen img{width:100%;height:100%;object-fit:cover;object-position:right top;display:block}
 .mock-title{font-size:24px;font-weight:600;color:var(--faint)}
 .mock-label{font-size:11px;color:var(--faint)}
 .mock-phone{flex:0 0 96px;height:200px;background:var(--ink);border-radius:20px 20px 0 0;padding:6px 6px 0;box-sizing:border-box}
 .mock-phone-screen{height:100%;border-radius:15px 15px 0 0;background:var(--soft);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;box-sizing:border-box}
 .mock-phone-screen span{width:30px;height:4px;border-radius:4px;background:var(--faint)}
+.mock-phone-screen.has-img{padding:0;overflow:hidden}
+.mock-phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .proj-body{padding:22px 12px 10px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
 .proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .proj-titles{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -278,6 +281,7 @@ section[id]{scroll-margin-top:76px}
   .js .nav[data-menu-open] .navlinks{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
   .js .navlinks .navlink{min-height:48px;padding:0 16px;border-radius:14px;font-size:16px;color:var(--ink)}
   .mock-screen{padding:0 10px}
+  .mock-screen.has-img{padding:0}
   /* Mockup text scales with the mockup's own width (narrow when the phone mockup sits beside it). */
   .mock-browser{container-type:inline-size}
   .mock-title{font-size:clamp(14px,13cqi,24px)}
